@@ -2,17 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { 
-  CheckCircle, 
   Users, 
-  Award, 
-  TrendingUp, 
-  Shield, 
-  Leaf, 
-  ArrowRight,
-  Star,
-  Play
+  Eye,
+  Target,
+  Heart,
+  Play,
+  Star
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import heroBackground from '../assets/hero-background-original.jpeg';
 
 const Home = () => {
   const [counters, setCounters] = useState({
@@ -59,46 +57,49 @@ const Home = () => {
       title: "Formação",
       description: "Desenvolva competências com a nossa oferta formativa",
       color: "bg-blue-600",
-      textColor: "text-white"
+      textColor: "text-white",
+      icon: <Users className="w-16 h-16 mx-auto mb-4 opacity-80" />
     },
     {
       title: "Consultoria", 
       description: "Melhore o desempenho da sua organização com as nossas soluções",
       color: "bg-red-600",
-      textColor: "text-white"
+      textColor: "text-white",
+      icon: <Target className="w-16 h-16 mx-auto mb-4 opacity-80" />
     },
     {
       title: "Auditoria",
       description: "Avalie o desempenho da sua organização",
       color: "bg-gray-600", 
-      textColor: "text-white"
+      textColor: "text-white",
+      icon: <Eye className="w-16 h-16 mx-auto mb-4 opacity-80" />
     }
   ];
 
   const services = [
     {
       title: "Gestão da Qualidade",
-      image: "/api/placeholder/400/250"
+      image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
     },
     {
       title: "Gestão da Energia, Ambiente e Sustentabilidade", 
-      image: "/api/placeholder/400/250"
+      image: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
     },
     {
       title: "Saúde e Segurança do Trabalho e Resposta à Emergência",
-      image: "/api/placeholder/400/250"
+      image: "https://images.unsplash.com/photo-1584515933487-779824d29309?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
     },
     {
       title: "Nutrição e segurança alimentar",
-      image: "/api/placeholder/400/250"
+      image: "https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
     },
     {
       title: "Floresta e Agro-negócio",
-      image: "/api/placeholder/400/250"
+      image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
     },
     {
       title: "Resiliência",
-      image: "/api/placeholder/400/250"
+      image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
     }
   ];
 
@@ -154,16 +155,21 @@ const Home = () => {
       <section 
         className="min-h-screen flex items-center justify-center text-white relative bg-cover bg-center bg-no-repeat"
         style={{ 
-          backgroundImage: `linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')`
+          backgroundImage: `linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('${heroBackground}')`
         }}
       >
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-6xl md:text-8xl font-bold mb-8">Improving Every Day</h1>
           <Button 
-            className="bg-red-600 hover:bg-red-700 text-white px-8 py-3 text-lg font-semibold mb-16"
+            className="bg-red-600 hover:bg-red-700 text-white px-8 py-3 text-lg font-semibold mb-16 relative"
             asChild
           >
-            <Link to="/sobre">SAIBA MAIS</Link>
+            <Link to="/sobre">
+              SAIBA MAIS
+              <span className="absolute -top-2 -right-2 bg-white text-red-600 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">
+                10
+              </span>
+            </Link>
           </Button>
           
           {/* Main Services Cards */}
@@ -171,7 +177,7 @@ const Home = () => {
             {mainServices.map((service, index) => (
               <Card key={index} className={`${service.color} ${service.textColor} border-0 hover:scale-105 transition-transform duration-300`}>
                 <CardHeader className="text-center pb-2">
-                  <Users className="w-16 h-16 mx-auto mb-4 opacity-80" />
+                  {service.icon}
                   <CardTitle className="text-2xl font-bold">{service.title}</CardTitle>
                 </CardHeader>
                 <CardContent className="text-center">
@@ -188,19 +194,19 @@ const Home = () => {
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-4 gap-8 text-center">
             <div>
-              <div className="text-4xl font-bold text-green-400">+ {counters.formacoes}</div>
+              <div className="text-4xl font-bold text-green-400 mb-2">+ {counters.formacoes}</div>
               <div className="text-lg">Formações realizadas</div>
             </div>
             <div>
-              <div className="text-4xl font-bold text-green-400">+ {counters.consultorias}</div>
+              <div className="text-4xl font-bold text-green-400 mb-2">+ {counters.consultorias}</div>
               <div className="text-lg">Consultorias realizadas</div>
             </div>
             <div>
-              <div className="text-4xl font-bold text-green-400">+ {counters.auditorias}</div>
+              <div className="text-4xl font-bold text-green-400 mb-2">+ {counters.auditorias}</div>
               <div className="text-lg">Auditorias realizadas</div>
             </div>
             <div>
-              <div className="text-4xl font-bold text-green-400">+ {counters.clientes}</div>
+              <div className="text-4xl font-bold text-green-400 mb-2">+ {counters.clientes}</div>
               <div className="text-lg">Clientes certificados com apoio da InSite</div>
             </div>
           </div>
@@ -230,10 +236,15 @@ const Home = () => {
                 e a Melhoria Contínua, rumo à excelência.
               </p>
               <Button 
-                className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 text-lg font-semibold"
+                className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 text-lg font-semibold relative"
                 asChild
               >
-                <Link to="/sobre">SAIBA MAIS</Link>
+                <Link to="/sobre">
+                  SAIBA MAIS
+                  <span className="absolute -top-2 -right-2 bg-white text-green-600 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">
+                    15
+                  </span>
+                </Link>
               </Button>
             </div>
           </div>
@@ -249,16 +260,18 @@ const Home = () => {
               <div className="grid grid-cols-2 gap-6">
                 {whyChooseUs.map((reason, index) => (
                   <div key={index} className="flex items-center space-x-3">
-                    <CheckCircle className="w-8 h-8 text-green-400 flex-shrink-0" />
+                    <Heart className="w-8 h-8 text-green-400 flex-shrink-0" />
                     <span className="text-lg">{reason}</span>
                   </div>
                 ))}
               </div>
             </div>
             <div className="relative">
-              <div className="bg-blue-600 rounded-lg p-8 text-center">
-                <Play className="w-16 h-16 mx-auto mb-4" />
-                <p className="text-lg">Vídeo Institucional</p>
+              <div className="bg-blue-600 rounded-lg p-8 text-center aspect-video flex items-center justify-center">
+                <div>
+                  <Play className="w-16 h-16 mx-auto mb-4" />
+                  <p className="text-lg">Vídeo Institucional</p>
+                </div>
               </div>
             </div>
           </div>
@@ -272,7 +285,10 @@ const Home = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {services.map((service, index) => (
               <Card key={index} className="hover:shadow-lg transition-shadow duration-300">
-                <div className="h-48 bg-gradient-to-br from-blue-500 to-green-500 rounded-t-lg"></div>
+                <div 
+                  className="h-48 bg-cover bg-center rounded-t-lg"
+                  style={{ backgroundImage: `url(${service.image})` }}
+                ></div>
                 <CardHeader>
                   <CardTitle className="text-lg text-slate-700">{service.title}</CardTitle>
                 </CardHeader>
@@ -290,6 +306,11 @@ const Home = () => {
             {testimonials.map((testimonial, index) => (
               <Card key={index} className="hover:shadow-lg transition-shadow duration-300">
                 <CardHeader>
+                  <div className="flex justify-center mb-2">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
+                    ))}
+                  </div>
                   <CardTitle className="text-lg text-slate-700">{testimonial.company}</CardTitle>
                   <CardDescription className="text-green-600 font-semibold">{testimonial.since}</CardDescription>
                 </CardHeader>
